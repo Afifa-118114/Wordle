@@ -23,6 +23,11 @@ A browser-based Wordle game with tech-related words (4–6 letters).
 - `style.css` – Styles  
 - `script.js` – Game logic  
 
-Screenshots:
+## Screenshots:
 Check the image in the folder: Screenshots
+
+## Live Demo
+[Play Tech Wordle] (https://tech-wordle-mltl.onrender.com)
+
+
 
