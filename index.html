@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tech Wordle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <div id="container">
+    <h1>Welcome to Tech Wordle</h1>
+
+    <!-- Rules Button -->
+    <button id="Rules">Game Rules</button>
+
+    <!-- Modal -->
+    <div id="rulesModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>How to Play Tech Wordle</h2>
+        <ul style="text-align: left;">
+          <li>🎯 Choose the difficulty (4–6 letters).</li>
+          <li>🕹 Click <strong>Start Game</strong> to begin.</li>
+          <li>⌨️ Enter your guess and click <strong>Submit</strong>.</li>
+          <li>🟢 Green = Correct letter in the right spot.</li>
+          <li>🟡 Yellow = Letter is in the word, but in the wrong position.</li>
+          <li>⚪ Gray = Letter is not in the word.</li>
+          <li>⏱ You get as many attempts as the word length!</li>
+        </ul>
+      </div>
+    </div>
+
+    <br>
+
+    <!-- Setup Area (visible at start) -->
+    <div id="setupArea">
+      <label for="wordLength">Choose difficulty level:</label>
+      <select id="wordLength">
+        <option value="4">4 Letters</option>
+        <option value="5" selected>5 Letters</option>
+        <option value="6">6 Letters</option>
+      </select><br/>
+      <button id="startGame">Start Game</button>
+    </div>
+
+  
+    <!-- Game Area (hidden initially) -->
+<div id="gameArea" style="display: none;">
+  <div id="gameBoard"></div>
+
+  <input type="text" id="userGuess" placeholder="Enter your guess" maxlength="6" />
+  <button id="submitGuess">Submit</button>
+
+  <p id="message"></p>
+
+  <!-- Game Control Buttons -->
+  <div id="gameControls">
+    <button id="leaveGame">🚪 Leave Game</button>
+    <button id="playAgain" style="display: none;">🔁 Play Again</button>
+  </div>
+</div>
+
+  </div>
+  <div id="leaveMsg">
+  <p>⚠️ Are you sure you want to leave the current game?</p>
+  <button id="confirmLeave">Yes, Leave</button>
+  <button id="cancelLeave">Cancel</button>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

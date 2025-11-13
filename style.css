@@ -1,0 +1,261 @@
+/* ---------- GLOBAL ---------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(circle at top, #0d1117, #000);
+  color: #e6edf3;
+  margin: 0;
+}
+
+/* ---------- CONTAINER ---------- */
+#container {
+  max-width: 600px;
+  background: #1e2228;
+  border-radius: 16px;
+  padding: 25px 30px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 111, 0, 0.3);
+}
+
+#setupArea{
+  width:600px;
+  height:100px
+}
+/* ---------- HEADER ---------- */
+h1 {
+  color: #ff814a;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px rgba(255, 102, 0, 0.7);
+  margin-bottom: 15px;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+  background: linear-gradient(135deg, #de7937, #ff3300);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  margin:10px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(255, 102, 0, 0.8);
+}
+
+/* Game Rules distinct */
+#Rules {
+  background: #ff2d55;
+  margin:10px 0px 18px 0px;
+  box-shadow: 0 0 8px rgba(255, 45, 85, 0.8);
+}
+
+/* Play Again button */
+#playAgain {
+  margin-top: 12px;
+  display: none;
+}
+
+#gameControls {
+  margin-top: 10px;
+}
+
+#leaveGame {
+  background: #ff5555;
+  margin-right: 8px;
+  box-shadow: 0 0 10px rgba(255, 85, 85, 0.6);
+}
+
+#leaveGame:hover {
+  background: #ff3333;
+  transform: scale(1.05);
+}
+
+/* ---------- INPUT & SELECT ---------- */
+select, input[type="text"] {
+  background: #161b22;
+  color: #fff;
+  border: 1.5px solid #ff6600;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 5px;
+  font-size: 16px;
+  outline: none;
+}
+
+select:focus, input[type="text"]:focus {
+  border-color: #ffa366;
+  box-shadow: 0 0 5px #ff6600;
+}
+
+label{
+  color:#ff814a;
+  font-size: 1.2rem;
+}
+/* ---------- GAME BOARD ---------- */
+#gameBoard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 15px auto;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.cell {
+  width: 48px;
+  height: 48px;
+  margin: 4px;
+  border-radius: 8px;
+  border: 2px solid #333;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 48px;
+  text-align: center;
+  color: #fff;
+  background-color: #161b22;
+  transition: all 0.3s ease;
+}
+
+.correct {
+  background-color: #22c55e;
+  border-color: #22c55e;
+  transform: scale(1.1);
+}
+
+.present {
+  background-color: #eab308;
+  border-color: #eab308;
+  transform: scale(1.1);
+}
+
+.absent {
+  background-color: #444;
+  border-color: #444;
+}
+
+/* ---------- MODAL ---------- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 17, 23, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.modal-content {
+  background: #1e2228;
+  color: #f5f5f5;
+  margin: 10% auto;
+  padding: 25px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 500px;
+  box-shadow: 0 0 20px rgba(255, 111, 0, 0.6);
+  position: relative;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.close {
+  color: #ff6600;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #ff3300;
+}
+
+/* ---------- MESSAGE ---------- */
+#message {
+  font-size: 1.1em;
+  margin-top: 10px;
+  color: #ffa366;
+  font-weight: bold;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 600px) {
+  .cell {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    line-height: 38px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  h1 {
+    font-size: 1.6em;
+  }
+}
+
+/* ---------- LEAVE GAME MODAL ---------- */
+#leaveMsg {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #1e2228;
+  color: #fff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(255, 85, 85, 0.7);
+  text-align: center;
+  width: 80%;
+  max-width: 400px;
+}
+
+#leaveMsg button {
+  margin: 10px 5px 0 5px;
+  padding: 8px 14px;
+  font-size: 16px;
+}
+
+#leaveMsg button#confirmLeave {
+  background-color: #ff5555;
+  box-shadow: 0 0 10px rgba(255, 85, 85, 0.6);
+}
+
+#leaveMsg button#cancelLeave {
+  background-color: #555;
+  box-shadow: 0 0 10px rgba(85, 85, 85, 0.6);
+}
+
